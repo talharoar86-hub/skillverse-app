@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Home,
@@ -10,6 +10,7 @@ import {
   Bell,
   Bookmark,
   GraduationCap,
+  Handshake,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { useNotifications } from '../context/NotificationContext';
@@ -24,6 +25,7 @@ const Sidebar = ({ mobile = false, onNavigate }) => {
   const navItems = [
     { name: 'Home', icon: Home, path: '/', color: 'text-blue-500' },
     { name: 'Learn', icon: BookOpen, path: '/learn', color: 'text-indigo-500' },
+    { name: 'Exchange', icon: Handshake, path: '/exchange', color: 'text-purple-500' },
     { name: 'Messages', icon: MessageSquare, path: '/messages', color: 'text-emerald-500' },
     { name: 'Profile', icon: User, path: '/profile', color: 'text-pink-500' },
     { name: 'Notifications', icon: Bell, path: '/notifications', color: 'text-amber-500', badge: unreadCount },

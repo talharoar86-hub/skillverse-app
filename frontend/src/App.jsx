@@ -39,6 +39,9 @@ import LearningPathDetail from './learn/LearningPathDetail';
 import Achievements from './learn/Achievements';
 import Leaderboard from './learn/Leaderboard';
 
+// Exchange Dashboard
+import SkillExchangeTab from './exchange/SkillExchangeTab';
+
 // Mentor Dashboard - Lazy loaded for performance
 const MentorDashboardLayout = lazy(() => import('./mentor/MentorDashboardLayout'));
 const MentorOverview = lazy(() => import('./mentor/MentorOverview'));
@@ -134,6 +137,9 @@ const App = () => {
               <Route path="achievements" element={<Achievements />} />
               <Route path="leaderboard" element={<Leaderboard />} />
             </Route>
+
+            {/* Dedicated Exchange Dashboard Layout */}
+            <Route path="/exchange" element={<SkillExchangeTab />} />
 
             {/* Dedicated Mentor Dashboard Layout - Lazy Loaded */}
             <Route path="/mentor-dashboard" element={<Suspense fallback={<LoadingFallback />}><MentorDashboardLayout /></Suspense>}>
