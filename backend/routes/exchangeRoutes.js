@@ -1,11 +1,42 @@
 const express = require('express');
 const router = express.Router();
 const ExchangeActivity = require('../models/ExchangeActivity');
+const ExchangeRequest = require('../models/ExchangeRequest');
+const SkillWallet = require('../models/SkillWallet');
 const User = require('../models/User');
 const { protect } = require('../middleware/auth');
+const {
+  getWalletBalance,
+  getTransactionHistory,
+  createExchangeRequest,
+  getExchangeRequests,
+  getExchangeMatches,
+  acceptExchangeRequest,
+  rejectExchangeRequest,
+  scheduleExchange,
+  completeExchange,
+  cancelExchange,
+  raiseDispute,
+  submitReview
+} = require('../controllers/exchangeController');
 
-// @desc    Send an exchange request
-// @route   POST /api/exchange/request
+// Wallet routes
+router.get('/wallet', protect, getWalletBalance);
+router.get('/wallet/transactions', protect, getTransactionHistory);
+
+// Exchange Request routes
+router.post('/request', protect, createExchangeRequest);
+router.get('/requests', protect, getExchangeRequests);
+router.get('/matches', protect, getExchangeMatches);
+router.put('/:id/accept', protect, acceptExchangeRequest);
+router.put('/:id/reject', protect, rejectExchangeRequest);
+router.put('/:id/schedule', protect, scheduleExchange);
+router.post('/:id/complete', protect, completeExchange);
+router.post('/:id/cancel', protect, cancelExchange);
+router.post('/:id/dispute', protect, raiseDispute);
+router.post('/:id/review', protect, submitReview);
+
+// Legacy routes for backward compatibility
 router.post('/request', protect, async (req, res) => {
   try {
     const { responderId, offeredSkill, requestedSkill, message } = req.body;
